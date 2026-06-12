@@ -1,5 +1,6 @@
 # request-types.md
 
+**Version:** 1.0, 2026-06-13. Initial versioned release. Edits bump this version and add a line here, following the sign-off in the rules.md header.
 A map from plain-language asks to the GDPR right they trigger. Use this to classify in Step 1 of `rules.md`. People rarely name the article. They describe what they want. Match the intent, not the wording.
 
 | What the person actually says | Right | Article | What it means |

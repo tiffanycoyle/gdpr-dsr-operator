@@ -1,5 +1,6 @@
 # escalation-checklist.md
 
+**Version:** 1.0, 2026-06-13. Initial versioned release. Edits bump this version and add a line here, following the sign-off in the rules.md header.
 Run this list against every request. If any box is checked, the operator stops, produces the output block with the decision set to escalate, and names the trigger. Escalation is not a failure. It is the operator knowing the edge of its own authority.
 
 ## Escalate if any of these is true

@@ -25,10 +25,30 @@ The decision logic lives in `rules.md`. It is grounded in the regulation, not in
 
 ```
 gdpr-dsr-operator/
+  CLAUDE.md        the map: folder structure, naming rules, where tools hook in
+                   (auto-loaded by Claude Code and other agent tools)
+  CONTEXT.md       the router: "what's your task? load this, skip that"
+  BOOTSTRAP.md     paste-able entry prompt for claude.ai, ChatGPT, Gemini
+  AGENTS.md        entry pointer for non-Claude agent tools
+  CHANGELOG.md     product version history
+  acceptance-tests.md  three re-verification scenarios for maintainers
   identity.md      who the operator is and what it owns
   rules.md         the decision logic, in order. the part that matters
   examples.md      four worked requests, including the hard edge cases
   README.md        this file
+  LICENSE
+  .claude/
+    settings.json            hook registration (Claude Code picks this up automatically)
+    skills/dsr-request-gate/SKILL.md
+                             the handling procedure packaged as a project skill
+    hooks/                   enforcement: blocks edits to rules/identity/retention config,
+                             reminds the operator to append the request log line
+  workflows/
+    CONTEXT.md               pipeline routing: what to load at each step
+    01-requests/             inbound requests (template inside)
+    02-responses/            output blocks awaiting human review (template inside)
+    03-closed/               sent, fulfilled, rejected, or closed-unverified
+    request-log.md           append-only; the due-date column is the deadline board
   reference/
     request-types.md         plain-language ask to GDPR right
     retention-exceptions.md   the legal grounds to keep data, plus your schedule
@@ -54,9 +74,16 @@ That is the whole configuration. Everything else works out of the box.
 
 ## How to use it
 
-1. Create a new Claude project.
-2. Upload this whole folder into the project knowledge.
-3. Start a chat in the project and paste an inbound request. For example: *"Email from jane@example.com, the address on her account: please delete everything you have on me."*
+1. Pick your runtime, they are not equivalent:
+
+| Runtime | What works |
+|---------|-----------|
+| **Claude Code** | Everything. Open the folder: `CLAUDE.md` auto-loads and routes to the rest, the gate skill loads, the hooks enforce, requests move through `workflows/` as files and the log tracks the deadlines. |
+| **claude.ai Projects** | Upload the files as project knowledge and paste the block from `BOOTSTRAP.md` into the project instructions. The rules bind by instruction, not enforcement, no hooks or skills run here. Output comes back in chat; you file it and own the deadline board. |
+| **Other LLMs (ChatGPT, Gemini, anything with a context window)** | Same as Projects, via `BOOTSTRAP.md`. Agent tools that read `AGENTS.md` (Codex, Cursor) get routed automatically. |
+
+2. Fill in the retention schedule (the one required setup step above), and put a name in the `rules.md` approval header, the rules govern the operator, and somebody has to govern the rules.
+3. Paste an inbound request. For example: *"Email from jane@example.com, the address on her account: please delete everything you have on me."*
 4. Claude returns the output block: classification, verification status, decision, due date, drafted reply, internal action list, and a log line.
 5. A human reviews the action list and runs any deletions. The operator drafts. People execute the destructive steps.
 6. Audit the first few outputs against `rules.md` before trusting the instance unattended. The output contract exists so a human can check the reasoning, not just admire the formatting.
@@ -74,6 +101,15 @@ Feed it three real requests in a row. The output should be complete enough to ac
 
 This is a triage and drafting aid, not a compliance certification. Identified issues should be reviewed with the appropriate licensed professional for your jurisdiction.
 
+## Trust, but read the hooks
+
+You should audit anything you download before letting an AI run it, including this. The two hooks in `.claude/hooks/` are each about twenty lines of bash; read them before first use.
+
+- `protect-governance-files.sh` blocks the operator from editing `rules.md`, `identity.md`, and `reference/retention-exceptions.md`.
+- `request-log-reminder.sh` nudges the operator to append the log line whenever a response file is written.
+
+Honest limits: they are guardrails, not security boundaries. They watch the Write and Edit tools, not shell commands; the guard needs `python3` and quietly allows everything without it; and they only run in Claude Code. The rules they enforce are also written into `CLAUDE.md` and the gate skill, so the operator follows them in any runtime, the hooks just remove the trust requirement where they can.
+
 ---
 
 ## Why this is built the way it is
@@ -84,6 +120,6 @@ That is also why the hard rules are written as hard rules. "Use good judgment" i
 
 ---
 
-Built by Tiffany Coyle, Coyle Co. ([coyleco.no](https://coyleco.no))
+Version 1.1.0, see `CHANGELOG.md`. Built by Tiffany Coyle, Coyle Co. ([coyleco.no](https://coyleco.no))
 
 *Make it make sense. Fix the right problem first.*

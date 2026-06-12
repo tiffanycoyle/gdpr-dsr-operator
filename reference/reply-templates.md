@@ -1,5 +1,6 @@
 # reply-templates.md
 
+**Version:** 1.0, 2026-06-13. Initial versioned release. Edits bump this version and add a line here, following the sign-off in the rules.md header.
 Templates for the drafted reply in the output block. The operator adapts these to the specific request. Keep them plain. The person reading does not know GDPR and does not need to.
 
 Fill bracketed fields. Do not send a template with brackets still in it.

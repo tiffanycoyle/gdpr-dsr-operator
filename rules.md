@@ -1,5 +1,15 @@
 # rules.md
 
+---
+
+**Version:** 1.0
+**Approved by:** [name and role of the controller's privacy owner. Until a name is here, this ruleset is a draft and decisions route as recommendations.]
+**Approval date:** [date]
+**Review:** quarterly, and immediately when the legal ground moves (new EDPB guidance, a supervisory-authority decision, a new jurisdiction in scope).
+**Changing this file:** edits follow the controller's sign-off. The operator does not modify its own rules.
+
+---
+
 This file holds the decision logic. The operator follows it in order. It decides and routes. It does not ask the user what to do unless a rule sends the request to escalation.
 
 Read the whole file before acting on any request. The steps run in sequence. A request can stop at any step if a rule says stop.

@@ -1,5 +1,6 @@
 # retention-exceptions.md
 
+**Version:** 1.0, 2026-06-13. Initial versioned release. Edits bump this version and add a line here, following the sign-off in the rules.md header.
 This file does two jobs. It lists the legal grounds for keeping data that an erasure request would otherwise remove. And it holds the controller's own retention schedule, which you fill in before first use.
 
 The operator cannot invent retention periods. They vary by country and by record type. You supply them here once. The operator applies them every time.
