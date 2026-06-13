@@ -25,7 +25,8 @@ The decision logic lives in `rules.md`. It is grounded in the regulation, not in
 
 ```
 gdpr-dsr-operator/
-  CLAUDE.md        the map: folder map, naming rules, and tool hook registration: auto-loaded by Claude Code and compatible agent tools
+  CLAUDE.md        the map: folder map, naming rules, and tool hook registration:
+                   auto-loaded by Claude Code and compatible agent tools
   CONTEXT.md       the router: "what's your task? load this, skip that"
   BOOTSTRAP.md     paste-able entry prompt for claude.ai, ChatGPT, Gemini
   AGENTS.md        entry pointer for non-Claude agent tools
