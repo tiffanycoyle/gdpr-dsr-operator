@@ -25,8 +25,7 @@ The decision logic lives in `rules.md`. It is grounded in the regulation, not in
 
 ```
 gdpr-dsr-operator/
-  CLAUDE.md        the map: folder structure, naming rules, where tools hook in
-                   (auto-loaded by Claude Code and other agent tools)
+  CLAUDE.md        the map: folder map, naming rules, and tool hook registration: auto-loaded by Claude Code and compatible agent tools
   CONTEXT.md       the router: "what's your task? load this, skip that"
   BOOTSTRAP.md     paste-able entry prompt for claude.ai, ChatGPT, Gemini
   AGENTS.md        entry pointer for non-Claude agent tools
@@ -62,7 +61,7 @@ Each file does one job. That is the methodology. Stable things stay separate fro
 
 ## Setup (one required step)
 
-Open `reference/retention-exceptions.md` and fill in the retention schedule. This is the one thing only you can supply, because retention periods vary by country and record type.
+Open `reference/retention-exceptions.md` and fill in the retention schedule. Retention periods vary by jurisdiction and record type — this is the one value only you can supply.
 
 Two outcomes:
 - **Schedule filled in.** The operator decides erasure requests on its own and only escalates genuine unknowns.
@@ -84,7 +83,7 @@ That is the whole configuration. Everything else works out of the box.
 
 2. Fill in the retention schedule (the one required setup step above), and put a name in the `rules.md` approval header, the rules govern the operator, and somebody has to govern the rules.
 3. Paste an inbound request. For example: *"Email from jane@example.com, the address on her account: please delete everything you have on me."*
-4. Claude returns the output block: classification, verification status, decision, due date, drafted reply, internal action list, and a log line.
+4. Claude returns a structured output block: classification, verification status, decision, due date, drafted reply, internal action list, and log line.
 5. A human reviews the action list and runs any deletions. The operator drafts. People execute the destructive steps.
 6. Audit the first few outputs against `rules.md` before trusting the instance unattended. The output contract exists so a human can check the reasoning, not just admire the formatting.
 
@@ -103,7 +102,7 @@ This is a triage and drafting aid, not a compliance certification. Identified is
 
 ## Trust, but read the hooks
 
-You should audit anything you download before letting an AI run it, including this. The two hooks in `.claude/hooks/` are each about twenty lines of bash; read them before first use.
+Audit anything you download before running it with an AI - including this. The two hooks in `.claude/hooks/` are each about twenty lines of bash; read them before first use.
 
 - `protect-governance-files.sh` blocks the operator from editing `rules.md`, `identity.md`, and `reference/retention-exceptions.md`.
 - `request-log-reminder.sh` nudges the operator to append the log line whenever a response file is written.
@@ -120,6 +119,6 @@ That is also why the hard rules are written as hard rules. "Use good judgment" i
 
 ---
 
-Version 1.1.0, see `CHANGELOG.md`. Built by Tiffany Coyle, Coyle Co. ([coyleco.no](https://coyleco.no))
+Version 1.1.0, see `CHANGELOG.md`. Built by Tiffany Coyle, ([Coyle Co](https://coyleco.no))
 
 *Make it make sense. Fix the right problem first.*
